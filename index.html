@@ -135,6 +135,18 @@ textarea{min-height:80px;margin:8px 0;resize:vertical;font-size:13px;font-family
 sup,sub{font-size:.72em;line-height:0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+/* review flags */
+.flagb{margin-left:auto;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:999px;cursor:pointer;min-height:34px;align-self:center}
+.flagb.on{background:var(--s3t);border-color:var(--s3);color:var(--ink)}
+.blk h2 em{font-style:normal;flex:1}
+.blk.flagged{background:var(--s3t);border-radius:12px;padding:6px 12px 10px;margin:4px -12px;border-top-color:transparent}
+.nbody h3.nflag{display:flex;gap:10px;align-items:baseline}.nbody h3.flagged{background:var(--s3t);border-radius:10px;padding:6px 10px;margin-left:-10px;margin-right:-10px}
+.flagnote{width:100%;min-height:54px;margin:6px 0 8px;font:15px Inter,sans-serif;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.flagcard{margin:6px 0 18px}.flagcard h2{display:flex;gap:10px;align-items:baseline;margin-top:0}
+.flist{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+.flist li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.flist li b{font-size:15px}.flist li small{display:block;color:var(--mut);font-size:13px}.flist li p{margin:4px 0 0;font-size:14px;color:var(--mut)}
+.fbtns{display:flex;gap:6px;flex:none}.fbtns .btn{min-height:40px;padding:8px 12px}
 /* themes */
 .topr{display:flex;align-items:center;gap:10px}
 @media(max-width:560px){#count{white-space:normal;text-align:right;line-height:1.2;font-size:13px}#count b{font-size:16px}}
@@ -996,12 +1008,12 @@ const READ={mea:[['Topic 1E.1','Orbital energies'],['Topic 1E.2','The building-u
 const LEC={mea:'Lectures 20–21',rad:'Lectures 21–22',ie:'Lecture 22',ea:'Lecture 22',ion:'Lecture 23 (remote)',lew:'Lectures 23–24 (remote)',oct:'Lecture 24 (remote)',bnd:'this week\'s lectures',vse:'this week\'s lectures'};
 const S3=['mea','rad','ie','ea','ion','lew','oct','bnd','vse'],S2=['yld','lit','qua','orb'],S1=['unt','mol','atm','sol'];
 const PLAN=[
- ['2026-11-29','Catch up: atoms + trends','Two days of material in one. Z<sub>eff</sub> is the key idea behind everything today. Skip rereading; let the quiz show you the gaps.',[{k:'notes',n:'1E',f:'2026-11-24:1'},{k:'learn',t:'mea',f:'2026-11-24:2'},{k:'notes',n:'1F',f:'2026-11-25:1'},{k:'learn',t:'rad',f:'2026-11-25:2'},{k:'learn',t:'ie',f:'2026-11-25:3'},{k:'learn',t:'ea',f:'2026-11-25:4'},{k:'quiz',ts:['mea','rad','ie','ea'],n:20,f:'2026-11-26:1'},{k:'cards',ts:['mea','rad','ie','ea'],f:'2026-11-26:0'}]],
- ['2026-11-30','Catch up: bonding + Lewis','Ionic bonding, Lewis structures, and beyond the octet, then the section 3 checkpoint. Draw every structure on paper.',[{k:'do',x:'Watch today\'s lecture, then send Claude the slides',f:'2026-11-30:0'},{k:'learn',t:'ion',f:'2026-11-27:1'},{k:'quiz',ts:['ion'],n:10,f:'2026-11-27:3'},{k:'learn',t:'lew',f:'2026-11-28:1'},{k:'lewis',x:'NH₄⁺, CO₂, HCN, CH₂O, NO₃⁻, O₃, NCO⁻',f:'2026-11-28:2'},{k:'learn',t:'oct',f:'2026-11-29:1'},{k:'lewis',x:'BF₃, I₃⁻, SF₄, ClO₄⁻, XeF₄, NO',f:'2026-11-29:2'},{k:'quiz',ts:['lew','oct'],n:15,f:'2026-11-28:3'},{k:'mock',sec:3,f:'2026-11-29:4'}]],
- ['2026-12-01','Midterm 2 review in one day','Limiting reagents, light, photons, and quantum numbers, then retake Midterm 2 as a mock section. Calculator problems: write out every step.',[{k:'notes',n:'S2',x:'skim, slow down on what you missed on Midterm 2',f:'2026-11-30:1'},{k:'learn',t:'yld',f:'2026-11-30:2'},{k:'learn',t:'lit',f:'2026-11-30:3'},{k:'learn',t:'qua',f:'2026-12-01:1'},{k:'learn',t:'orb',f:'2026-12-01:2'},{k:'quiz',ts:['yld','lit','qua','orb'],n:20,f:'2026-12-01:3'},{k:'mock',sec:2,f:'2026-12-01:4'},{k:'weak',f:'2026-12-01:5'}]],
- ['2026-12-02','VSEPR + Midterm 1 speed','Finish the last new topics (2D and 2E), then a quick Midterm 1 tune-up. Aim to beat your 76%.',[{k:'do',x:'Watch today\'s lecture, then send Claude the slides',f:'2026-12-02:0'},{k:'notes',n:'2D',f:'2026-12-03:0'},{k:'notes',n:'2E',f:'2026-12-03:1'},{k:'learn',t:'bnd',f:'2026-12-03:2'},{k:'learn',t:'vse',f:'2026-12-03:3'},{k:'quiz',ts:['bnd','vse'],n:15,f:'2026-12-03:4'},{k:'drill',f:'2026-12-02:2'},{k:'quiz',ts:S1,n:15,f:'2026-12-02:7'}]],
- ['2026-12-03','Full mock final','One sitting, no notes, like the real thing. Then review every miss.',[{k:'mock',sec:0,f:'2026-12-04:0'},{k:'weak',f:'2026-12-04:1'},{k:'do',x:'For each miss, write one line on why the right answer is right'}]],
- ['2026-12-04','Weak spots + rest','Only the things you keep missing. Then stop early: sleep beats cramming.',[{k:'weak'},{k:'cards',ts:'weak'},{k:'cards',ts:S3,f:'2026-12-03:6'},{k:'drill',f:'2026-12-04:2'},{k:'do',x:'Read the cheat sheet once, slowly',f:'2026-12-04:3'},{k:'do',x:'Early night. No new material after dinner'}]],
+ ['2026-11-29','Cram: atoms + trends','Everything from Nov 24–26: shielding, Z<sub>eff</sub>, configurations, and all three periodic trends. Flag 🚩 any lesson section that doesn\'t click.',[{k:'do',x:'Skim the Lecture 20 slides and the first half of Lecture 21',f:'2026-11-24:0'},{k:'notes',n:'1E',f:'2026-11-24:1'},{k:'learn',t:'mea',f:'2026-11-24:2'},{k:'cards',ts:['mea'],f:'2026-11-24:3'},{k:'quiz',ts:['mea'],n:12,f:'2026-11-24:4'},{k:'do',x:'Watch the Nov 25 remote lecture, then send Claude the slides',f:'2026-11-25:0'},{k:'notes',n:'1F',f:'2026-11-25:1'},{k:'learn',t:'rad',f:'2026-11-25:2'},{k:'learn',t:'ie',f:'2026-11-25:3'},{k:'learn',t:'ea',f:'2026-11-25:4'},{k:'quiz',ts:['rad','ie','ea'],n:15,f:'2026-11-25:5'},{k:'cards',ts:['rad','ie','ea'],f:'2026-11-25:6'},{k:'cards',ts:['mea','rad','ie','ea'],f:'2026-11-26:0'},{k:'quiz',ts:['mea','rad','ie','ea'],n:15,f:'2026-11-26:1'},{k:'weak',f:'2026-11-26:2'},{k:'drill',f:'2026-11-26:3'}]],
+ ['2026-11-30','Cram: bonding + Lewis','Ionic bonding, Lewis structures, and beyond the octet, then the section 3 checkpoint. Draw every structure on paper.',[{k:'do',x:'Watch today\'s lecture, then send Claude the slides',f:'2026-11-30:0'},{k:'notes',n:'2A',f:'2026-11-27:0'},{k:'learn',t:'ion',f:'2026-11-27:1'},{k:'cards',ts:['ion'],f:'2026-11-27:2'},{k:'quiz',ts:['ion'],n:12,f:'2026-11-27:3'},{k:'notes',n:'2B',f:'2026-11-28:0'},{k:'learn',t:'lew',f:'2026-11-28:1'},{k:'lewis',x:'NH₄⁺, CO₂, HCN, CH₂O, NO₃⁻, O₃, NCO⁻',f:'2026-11-28:2'},{k:'quiz',ts:['lew'],n:12,f:'2026-11-28:3'},{k:'notes',n:'2C',f:'2026-11-29:0'},{k:'learn',t:'oct',f:'2026-11-29:1'},{k:'lewis',x:'BF₃, I₃⁻, SF₄, ClO₄⁻, XeF₄, NO',f:'2026-11-29:2'},{k:'quiz',ts:['oct'],n:10,f:'2026-11-29:3'},{k:'mock',sec:3,f:'2026-11-29:4'}]],
+ ['2026-12-01','Cram: Midterm 2 review','Limiting reagents and light, then photons, matter waves, and quantum numbers, then retake Midterm 2 as a mock section. Write out every calculator step.',[{k:'notes',n:'S2',x:'first half: Fundamentals M + Topic 1A',f:'2026-11-30:1'},{k:'learn',t:'yld',f:'2026-11-30:2'},{k:'learn',t:'lit',f:'2026-11-30:3'},{k:'quiz',ts:['yld','lit'],n:15,f:'2026-11-30:4'},{k:'cards',ts:['yld','lit'],f:'2026-11-30:5'},{k:'notes',n:'S2',x:'second half: Topics 1B–1D',f:'2026-12-01:0'},{k:'learn',t:'qua',f:'2026-12-01:1'},{k:'learn',t:'orb',f:'2026-12-01:2'},{k:'quiz',ts:['qua','orb'],n:15,f:'2026-12-01:3'},{k:'mock',sec:2,f:'2026-12-01:4'},{k:'weak',f:'2026-12-01:5'}]],
+ ['2026-12-02','Cram: VSEPR + Midterm 1 review','The last new topics (2D and 2E), then the full Midterm 1 review: fast conversions and stoichiometry. Aim to beat your 76%.',[{k:'do',x:'Watch today\'s lecture, then send Claude the slides',f:'2026-12-02:0'},{k:'notes',n:'2D',f:'2026-12-03:0'},{k:'notes',n:'2E',f:'2026-12-03:1'},{k:'learn',t:'bnd',f:'2026-12-03:2'},{k:'learn',t:'vse',f:'2026-12-03:3'},{k:'quiz',ts:['bnd','vse'],n:15,f:'2026-12-03:4'},{k:'notes',n:'S1',f:'2026-12-02:1'},{k:'drill',f:'2026-12-02:2'},{k:'learn',t:'unt',f:'2026-12-02:3'},{k:'learn',t:'mol',f:'2026-12-02:4'},{k:'learn',t:'atm',f:'2026-12-02:5'},{k:'learn',t:'sol',f:'2026-12-02:6'},{k:'quiz',ts:S1,n:15,f:'2026-12-02:7'},{k:'mock',sec:1,f:'2026-12-02:8'},{k:'weak',f:'2026-12-03:5'},{k:'cards',ts:S3,f:'2026-12-03:6'}]],
+ ['2026-12-03','Mock final + review with Claude','The full mock in one sitting, no notes. Review every miss, then send Claude your 🚩 review list so you can work through what\'s still confusing.',[{k:'mock',sec:0,f:'2026-12-04:0'},{k:'weak',f:'2026-12-04:1'},{k:'do',x:'For each miss, write one line on why the right answer is right'},{k:'flags'},{k:'quiz',ts:S3,n:20},{k:'cards',ts:S2},{k:'cards',ts:S1},{k:'drill',f:'2026-12-04:2'}]],
+ ['2026-12-04','Final cram','Everything you keep missing, all three sections. Then stop early: sleep beats cramming.',[{k:'weak'},{k:'cards',ts:'weak'},{k:'quiz',ts:S2,n:15},{k:'quiz',ts:S1,n:15},{k:'cards',ts:S3},{k:'drill'},{k:'flags'},{k:'do',x:'Read the cheat sheet once, slowly',f:'2026-12-04:3'},{k:'do',x:'Early night. No new material after dinner'}]],
  ['2026-12-05','Final exam day','No new material. Warm up and stay calm. You\'ve got this.',[{k:'cards',ts:'weak',f:'2026-12-05:0'},{k:'drill',f:'2026-12-05:1'},{k:'do',x:'Skim the cheat sheet (15 min)',f:'2026-12-05:2'},{k:'do',x:'Pack a scientific (non-graphing) calculator and pencils, and confirm your exam time and room',f:'2026-12-05:3'}]]
 ].map(([d,title,why,tasks])=>({d,title,why,tasks}));
 function TODAY0(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
@@ -1010,10 +1022,30 @@ let ST;try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
 ST={q:{},tp:{},cards:{},done:{},todo:{},read:{},seen:{},notes:{},mock:{},best:0,...ST};
 for(const k in ST.q){const o=ST.q[k];if(o.rv===undefined&&o.last===false){o.rv=true;o.st=0;o.due=TODAY0()}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
-// catch-up plan (Nov 29): carry checked tasks from the old plan to their new day
-if(!ST.cu1){const old=JSON.parse(JSON.stringify(ST.done||{})),nd={};for(const d in old)if(d<'2026-11-29')nd[d]=old[d];
- for(const p of PLAN)p.tasks.forEach((k,i)=>{if(k.f){const [d,j]=k.f.split(':');if(old[d]&&old[d][j])(nd[p.d]=nd[p.d]||{})[i]=true}});
- ST.done=nd;ST.cu1=1;save()}
+// plan v3 (Nov 29, full cram): rebuild checkmarks from every earlier version of the plan, then from saved progress
+ST.flags=ST.flags||{};
+if(!ST.cu4){const cur=JSON.parse(JSON.stringify(ST.done||{}));ST.doneBak2=cur;
+ const orig=ST.cu1?(ST.doneBak1||{}):cur,nd={};for(const d in orig)if(d<'2026-11-29')nd[d]=orig[d];
+ const mark=(d,i)=>{(nd[d]=nd[d]||{})[i]=true},isOn=(d,i)=>!!(nd[d]||{})[i];
+ for(const p of PLAN)p.tasks.forEach((k,i)=>{if(k.f){const [d,j]=k.f.split(':');if(orig[d]&&orig[d][j])mark(p.d,i)}});
+ const sig=k=>k.k==='learn'?'L'+k.t:k.k==='notes'?'N'+k.n+(k.x||'').slice(0,5):k.k==='quiz'?'Q:'+k.ts.join(','):k.k==='cards'?'C:'+(k.ts==='weak'?'weak':k.ts.join(',')):k.k==='mock'?'M'+k.sec:k.k==='weak'?'K':k.k==='drill'?'R':k.k==='lewis'?'W'+k.x.slice(0,2):k.k==='flags'?'F':'D:'+k.x;
+ if(ST.cu1){const LT="Watch today's lecture, then send Claude the slides",S1s='Q:unt,mol,atm,sol',S3c='C:mea,rad,ie,ea,ion,lew,oct,bnd,vse';
+  const V={'2026-11-29':['N1E','Lmea','N1F','Lrad','Lie','Lea','Q:mea,rad,ie,ea','C:mea,rad,ie,ea'],
+   '2026-11-30':['D:'+LT,'Lion','Q:ion','Llew','WNH','Loct','WBF','Q:lew,oct','M3'],
+   '2026-12-01':['NS2skim,','Lyld','Llit','Lqua','Lorb','Q:yld,lit,qua,orb','M2','K'],
+   '2026-12-02':ST.cu2?['D:'+LT,'N2D','N2E','Lbnd','Lvse','Q:bnd,vse','NS1','R','Lunt','Lmol','Latm','Lsol',S1s,'M1']:['D:'+LT,'N2D','N2E','Lbnd','Lvse','Q:bnd,vse','R',S1s],
+   '2026-12-03':['M0','K','D:For each miss, write one line on why the right answer is right'],
+   '2026-12-04':['K','C:weak',S3c,'R','D:Read the cheat sheet once, slowly','D:Early night. No new material after dinner'],
+   '2026-12-05':['C:weak','R','D:Skim the cheat sheet (15 min)','D:Pack a scientific (non-graphing) calculator and pencils, and confirm your exam time and room']};
+  for(const d in V)for(const j in (cur[d]||{})){if(!cur[d][j])continue;const g=V[d][j];if(!g)continue;const gg=g.startsWith('NS2')?'NS2':g;
+   let hit=null;const same=PLAN.find(p=>p.d===d);if(same)same.tasks.forEach((k,i)=>{const sk=sig(k);if(hit==null&&!isOn(d,i)&&(sk===gg||sk.startsWith(gg)))hit=[d,i]});
+   const sameHas=same&&same.tasks.some(k=>{const sk=sig(k);return sk===gg||sk.startsWith(gg)});
+   if(!hit&&!sameHas&&!['K','R','C:weak'].includes(g)&&!g.startsWith('D:Watch'))for(const p of PLAN){p.tasks.forEach((k,i)=>{const sk=sig(k);if(hit==null&&!isOn(p.d,i)&&(sk===gg||sk.startsWith(gg)))hit=[p.d,i]});if(hit)break}
+   if(hit)mark(hit[0],hit[1])}}
+ const att=t=>{const x=ST.tp[t];return x?x.c+x.w:0};
+ const has=k=>k.k==='learn'?!!ST.seen[k.t]:k.k==='notes'&&!k.x?!!ST.notes[k.n]:k.k==='mock'&&k.sec?!!(ST.mock[k.sec]&&ST.mock[k.sec].length):k.k==='quiz'?k.ts.every(t=>att(t)>=3):false;
+ for(const p of PLAN)p.tasks.forEach((k,i)=>{if(k.f&&!isOn(p.d,i)&&has(k))mark(p.d,i)});
+ ST.done=nd;ST.cu4=1;save()}
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const TODAY=iso(new Date());
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1029,11 +1061,38 @@ const weakTopics=()=>TOPICS.map(t=>({t:t.id,a:acc(t.id),n:attempts(t.id)})).filt
 function rec(key,t,ok){const o=ST.q[key]||{c:0,w:0};o[ok?'c':'w']++;o.last=ok;o.at=Date.now();if(!ok){o.rv=true;o.st=0;o.due=addD(TODAY,1)}else if(o.rv){o.st=(o.st||0)+1;if(o.st>=2){o.rv=false;o.due=null}else o.due=addD(TODAY,3)}ST.q[key]=o;const s=ST.tp[t]||{c:0,w:0};s[ok?'c':'w']++;ST.tp[t]=s;save()}
 const tlabel=t=>`<span class="dot s${TP[t].sec}"></span>${TP[t].n}`;
 
+// ---------- review flags ----------
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').replace(/\s+/g,' ').trim()};
+function flagInfo(k){const [ty,id,ix]=k.split(':');if(ty==='L'){const t=TP[id];if(!t||!t.lesson[+ix])return null;const [h,b]=t.lesson[+ix];return {kind:'Lesson',where:t.n,head:strip(h),text:strip(fm(b)),sec:t.sec,go:()=>{window._jump='blk'+ix;go('learn',id)}}}
+ const n=NT[id];if(!n)return null;const d=document.createElement('div');d.innerHTML=n.html;const hs=[...d.querySelectorAll('h3')];const h=hs[+ix];if(!h)return null;let txt='',el=h.nextElementSibling;while(el&&el.tagName!=='H3'){txt+=' '+el.textContent;el=el.nextElementSibling}
+ return {kind:'Notes',where:n.t,head:h.textContent.trim(),text:txt.replace(/\s+/g,' ').trim(),sec:id.startsWith('S2')?2:id.startsWith('S1')?1:3,go:()=>{window._jump='nh'+ix;go('notes',id)}}}
+function decorateNoteFlags(){document.querySelectorAll('.nbody h3').forEach((h,i)=>{const k=`N:${sub}:${i}`,fl=ST.flags[k];h.id='nh'+i;h.classList.add('nflag');if(fl)h.classList.add('flagged');
+  const b=document.createElement('button');b.className='flagb'+(fl?' on':'');b.dataset.flag=k;b.title='Mark for review';b.textContent='🚩'+(fl?' Flagged':'');h.appendChild(b);
+  if(fl){const ta=document.createElement('textarea');ta.className='flagnote';ta.dataset.flagnote=k;ta.placeholder="What's confusing? (optional, helps Claude help you)";ta.value=fl.note||'';h.after(ta)}})}
+function bindFlags(){document.querySelectorAll('[data-flag]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.flag;if(ST.flags[k])delete ST.flags[k];else ST.flags[k]={note:'',at:Date.now()};save();const y=scrollY;render();scrollTo(0,y)});
+ document.querySelectorAll('[data-flagnote]').forEach(t=>t.oninput=()=>{const f=ST.flags[t.dataset.flagnote];if(f){f.note=t.value.slice(0,500);save()}})}
+function flagsText(){const ks=Object.keys(ST.flags).sort((a,b)=>ST.flags[a].at-ST.flags[b].at);const lines=[`Chem 6A final review list (${ks.length} flagged section${ks.length!==1?'s':''}). Help me work through these:`,''];
+ ks.forEach((k,i)=>{const f=flagInfo(k);if(!f)return;lines.push(`${i+1}. [${f.kind}, section ${f.sec}] ${f.where} > ${f.head}`);if(ST.flags[k].note)lines.push(`   What's confusing: ${ST.flags[k].note}`);lines.push(`   Section says: ${f.text.length>420?f.text.slice(0,420)+'…':f.text}`);lines.push('')});
+ const wt=weakTopics();if(wt.length){lines.push('My weakest practice topics: '+wt.map(x=>`${TP[x.t].n} ${Math.round(x.a*100)}%`).join(', '))}
+ const mk=[1,2,3].filter(x=>ST.mock[x]&&ST.mock[x].length).map(x=>`section ${x}: ${ST.mock[x][ST.mock[x].length-1]}%`);if(mk.length)lines.push('Latest mock scores: '+mk.join(', '));
+ return lines.join('\n')}
+function rFlags(){const ks=Object.keys(ST.flags).sort((a,b)=>ST.flags[a].at-ST.flags[b].at);
+ return `<section class="card flagcard" id="flags"><h2>🚩 Review list <span class="muted">${ks.length} flagged</span></h2><p class="muted">Tap 🚩 on any lesson or notes section you're unsure about. On Thursday, copy this list (or save it as a file) and send it to Claude to work through together. Your flags are saved on this device, not in the app's zip, so this is how Claude sees them.</p>
+ ${ks.length?`<ol class="flist">${ks.map(k=>{const f=flagInfo(k);if(!f)return '';return `<li><div><span class="dot s${f.sec}"></span><b>${esc(f.head)}</b><small>${f.kind} · ${esc(f.where)}</small>${ST.flags[k].note?`<p>“${esc(ST.flags[k].note)}”</p>`:''}</div><div class="fbtns"><button class="sm" data-fgo="${k}">Open</button><button class="btn ghost" data-funflag="${k}" aria-label="Remove">✕</button></div></li>`}).join('')}</ol>
+ <div class="row"><button class="btn" id="fcopy">📋 Copy for Claude</button><button class="btn ghost" id="fsave">💾 Save as file</button></div>`:'<p class="muted">Nothing flagged yet.</p>'}</section>`}
+function bindFlagList(){document.querySelectorAll('[data-fgo]').forEach(b=>b.onclick=()=>{const f=flagInfo(b.dataset.fgo);f&&f.go()});
+ document.querySelectorAll('[data-funflag]').forEach(b=>b.onclick=()=>{delete ST.flags[b.dataset.funflag];save();const y=scrollY;render();scrollTo(0,y)});
+ const c=$('#fcopy');if(c)c.onclick=()=>{const t=flagsText();const ok=()=>{c.textContent='Copied ✓';setTimeout(()=>c.textContent='📋 Copy for Claude',1800)};try{navigator.clipboard.writeText(t).then(ok).catch(()=>fallbackCopy(t,ok))}catch(e){fallbackCopy(t,ok)}};
+ const sv=$('#fsave');if(sv)sv.onclick=()=>{const t=flagsText(),name='chem6a-review-list.txt';try{const f=new File([t],name,{type:'text/plain'});if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Macintosh/.test(navigator.userAgent)&&'ontouchend' in document){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
+  const u=URL.createObjectURL(new Blob([t],{type:'text/plain'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
+ if(sub==='flags'){sub=null;setTimeout(()=>$('#flags')?.scrollIntoView({block:'start'}),30)}}
+function fallbackCopy(t,ok){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok()}catch(e){}ta.remove()}
+
 // ---------- navigation ----------
 const VIEWS=['daily','learn','notes','practice','cards','lewis','cheat','progress'];
 let view='daily',sub=null,session=null,deck=null,drill=null;
 function go(v,s=null){if(drill&&drill.tm&&!(v==='practice'&&s==='drill')){clearInterval(drill.tm);drill.tm=null}view=v;sub=s;if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
-function render(){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+function render(){ST.flags=ST.flags||{};document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  $('#count').innerHTML=daysLeft?`<b>${daysLeft}</b> day${daysLeft>1?'s':''} to the final`:'Final is today. You\'ve got this.';
  const R={daily:rDaily,learn:rLearn,notes:rNotes,practice:rPractice,cards:rCards,lewis:rLewis,cheat:rCheat,progress:rProgress}[view];$('#main').innerHTML=R();bindAfter()}
 let after=[];const bindAfter=()=>{after.forEach(f=>f());after=[]};
@@ -1047,6 +1106,7 @@ function taskInfo(k){
  if(k.k==='mock')return [k.sec?`Mock final, section ${k.sec} (12 questions, ${k.sec===3?'new material':'Midterm '+k.sec+' material'})`:'Full mock final: 36 questions across all three sections','Start',()=>startMock(k.sec)];
  if(k.k==='weak')return ['Review your weak spots (due questions first)','Review',()=>startWeak()];
  if(k.k==='notes')return [`Read notes: ${NT[k.n].t}${k.x?` (${k.x})`:''}`,'Read',()=>go('notes',k.n)];
+ if(k.k==='flags'){const n=Object.keys(ST.flags||{}).length;return [`🚩 Review list: ${n?`${n} flagged section${n>1?'s':''}. Copy it and send it to Claude`:'nothing flagged yet. Flag confusing lesson sections with 🚩'}`,'Open',()=>go('progress','flags')]}
  if(k.k==='drill')return [`Speed drill: 60 seconds of section 1 conversions (best so far: ${ST.best||0})`,'Go',()=>startDrill()];
  return [k.x,null,null]}
 let launchedFrom=null;
@@ -1097,12 +1157,12 @@ function rLearn(){
  if(sub){const t=TP[sub];const qn=ALLQ.filter(q=>q.t===t.id).length+GENS.filter(g=>g.t===t.id).length;
   return `<section class="band lesson"><button class="back" id="bk">← All topics</button><p class="eyebrow"><span class="dot s${t.sec}"></span>Final section ${t.sec} · ${t.src}</p><h1>${t.n}</h1>
   ${READ[t.id]?`<p class="refs">Read: ${READ[t.id].map(r=>`<b>${r[0]}</b> ${r[1]}`).join(' · ')}${LEC[t.id]?` · Slides: ${LEC[t.id]}`:''}</p>`:''}
-  ${t.lesson.map(([h,b],i)=>`<article class="blk"><h2><span>${i+1}</span>${h}</h2><div>${fm(b)}</div></article>`).join('')}
+  ${t.lesson.map(([h,b],i)=>{const fk=`L:${t.id}:${i}`,fl=ST.flags[fk];return `<article class="blk ${fl?'flagged':''}" id="blk${i}"><h2><span>${i+1}</span><em>${h}</em><button class="flagb ${fl?'on':''}" data-flag="${fk}" aria-pressed="${!!fl}" title="Mark for review">🚩${fl?' Flagged':''}</button></h2>${fl?`<textarea class="flagnote" data-flagnote="${fk}" placeholder="What's confusing? (optional, helps Claude help you)">${esc(fl.note||'')}</textarea>`:''}<div>${fm(b)}</div></article>`}).join('')}
   <div class="row end"><button class="btn" id="lq">Practice this topic (10)</button><button class="btn ghost" id="lc">Flashcards</button><button class="btn ghost" id="ln2">Full notes</button>${t.id==='lew'||t.id==='oct'?'<button class="btn ghost" id="ll">Open Lewis lab</button>':''}</div><p class="muted">${qn} question types available for this topic, including endless generated problems.</p></section>`}
  return `<section class="band"><h1>Learn</h1><p class="why">Every topic on the final, grouped the way the exam is split. Start with the new material: it's the section you haven't been tested on yet.</p>
  ${[3,2,1].map(s=>`<h2 class="sech"><span class="dot s${s}"></span>Section ${s===3?'3':s} · ${SECN[s]}</h2><div class="tiles">${TOPICS.filter(t=>t.sec===s).map(t=>tile(TP[t.id])).join('')}</div>`).join('')}</section>`}
 function bindLearn(){document.querySelectorAll('[data-topic]').forEach(b=>b.onclick=()=>go(view==='learn'?'learn':'learn',b.dataset.topic));
- if(sub){ST.seen[sub]=1;save();$('#bk').onclick=()=>go('learn');$('#lq').onclick=()=>{launchedFrom=launchedFrom||day;startQuiz([sub],10,TP[sub].n)};$('#lc').onclick=()=>startDeck([sub]);$('#ln2').onclick=()=>go('notes',NOTEOF[sub]);$('#ll')&&($('#ll').onclick=()=>go('lewis'))}}
+ if(sub){ST.seen[sub]=1;save();bindFlags();if(window._jump){const el=document.getElementById(window._jump);window._jump=null;el&&setTimeout(()=>el.scrollIntoView({block:'start'}),30)}$('#bk').onclick=()=>go('learn');$('#lq').onclick=()=>{launchedFrom=launchedFrom||day;startQuiz([sub],10,TP[sub].n)};$('#lc').onclick=()=>startDeck([sub]);$('#ln2').onclick=()=>go('notes',NOTEOF[sub]);$('#ll')&&($('#ll').onclick=()=>go('lewis'))}}
 
 // ---------- QUIZ ENGINE ----------
 function pool(ts){return [...ALLQ.filter(q=>ts.includes(q.t)).map(q=>({s:q})),...GENS.filter(g=>ts.includes(g.t)).map(g=>({g}))]}
@@ -1203,7 +1263,7 @@ function rNotes(){if(sub&&NT[sub]){const n=NT[sub],i=NOTES.indexOf(n),nx=NOTES[i
  <div class="nlist">${NOTES.map(n=>`<button class="nrow" data-note="${n.id}"><span class="dot ${n.id.startsWith('S2')?'s2':n.id.startsWith('S1')?'s1':'s3'}"></span><b>${n.t}</b><small>${Math.max(1,Math.round(n.words/200))} min${ST.notes[n.id]?' · read ✓':''}</small></button>`).join('')}</div></section>`}
 function markNote(id){if(!ST.notes[id]){ST.notes[id]=TODAY}const f=launchedFrom;launchedFrom=launchedFrom||day;markTask(k=>k.k==='notes'&&k.n===id);launchedFrom=f;save()}
 function bindNotes(){document.querySelectorAll('[data-note]').forEach(b=>b.onclick=()=>go('notes',b.dataset.note));
- if(!sub)return;$('#nb').onclick=()=>go('notes');$('#nm').onclick=()=>{markNote(sub);render()};$('#nn')&&($('#nn').onclick=()=>{const i=NOTES.indexOf(NT[sub]);go('notes',NOTES[i+1].id)});
+ if(!sub)return;decorateNoteFlags();bindFlags();if(window._jump){const el=document.getElementById(window._jump);window._jump=null;el&&setTimeout(()=>el.scrollIntoView({block:'start'}),30)}$('#nb').onclick=()=>go('notes');$('#nm').onclick=()=>{markNote(sub);render()};$('#nn')&&($('#nn').onclick=()=>{const i=NOTES.indexOf(NT[sub]);go('notes',NOTES[i+1].id)});
  const end=$('#nend');if('IntersectionObserver' in window&&end){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&window.scrollY>200){markNote(sub);io.disconnect();$('#nm').textContent='Read ✓'}});io.observe(end)}}
 
 // ---------- SPEED DRILL ----------
@@ -1261,12 +1321,12 @@ function rCheat(){const eq=[['c = λν','c = 3.00×10^8 m/s'],['E = hν = hc/λ'
 function rProgress(){const tot=Object.values(ST.tp).reduce((a,s)=>[a[0]+s.c,a[1]+s.c+s.w],[0,0]);
  const sec=s=>{const ts=TOPICS.filter(t=>t.sec===s).map(t=>t.id);let c=0,n=0;ts.forEach(t=>{const x=ST.tp[t];if(x){c+=x.c;n+=x.c+x.w}});return n?Math.round(c/n*100):null};
  const wq=weakQs();
- return `<section class="band"><h1>Progress</h1><p class="why">${tot[1]?`${tot[1]} questions answered, ${Math.round(tot[0]/tot[1]*100)}% correct overall.`:'Nothing answered yet. Your stats show up here as you practice.'} Saved on this device.</p><p class="why"><b>Goal: an A (93%).</b> With full discussion credit and the 5% homework extra credit, scoring about <b>87%</b> on each final section gets you there, because each section replaces your 76% and 80% midterms. Without the homework credit, you'd need about <b>92%</b>.</p>
+ return `<section class="band"><h1>Progress</h1>${rFlags()}<p class="why">${tot[1]?`${tot[1]} questions answered, ${Math.round(tot[0]/tot[1]*100)}% correct overall.`:'Nothing answered yet. Your stats show up here as you practice.'} Saved on this device.</p><p class="why"><b>Goal: an A (93%).</b> With full discussion credit and the 5% homework extra credit, scoring about <b>87%</b> on each final section gets you there, because each section replaces your 76% and 80% midterms. Without the homework credit, you'd need about <b>92%</b>.</p>
  <div class="secres">${[3,2,1].map(s=>{const p=sec(s);return `<div class="card s${s}"><p>Section ${s}</p><b>${p==null?'–':p+'%'}</b><small>${s===1?'Midterm 1 was 76%':s===2?'Midterm 2 was 80%':'New material'}</small></div>`}).join('')}</div>
  ${predHTML()}<h2>By topic</h2><div class="bars">${TOPICS.map(t=>{const a=acc(t.id),n=attempts(t.id);return `<div class="bar"><span>${tlabel(t.id)}</span><span class="tr"><i class="s${t.sec}" style="width:${a==null?0:a*100}%"></i></span><span class="v">${a==null?'–':Math.round(a*100)+'%'} <small>${n}</small></span></div>`}).join('')}</div>
  <h2>In review (${wq.length}) · due today ${dueQs().length}</h2>${wq.length?wq.slice(0,40).map(q=>`<div class="miss"><p class="eyebrow">${tlabel(q.t)}</p><div>${fm(q.q)}</div><p class="ans">Answer: <b>${q.type==='rank'?q.items.map(fm).join(' > '):fm(q.o[q.a])}</b></p></div>`).join(''):'<p class="muted">None right now.</p>'}
  ${backupHTML()}<div class="row"><button class="btn ghost" id="rs">Reset all progress</button><span id="rsc"></span></div></section>`}
-function bindProgress(){['ps1','ps2','ps3','pdisc','phw'].forEach(i=>{$('#'+i).oninput=calcPred;$('#'+i).onchange=calcPred});calcPred();bindBackup();$('#rs').onclick=()=>{$('#rsc').innerHTML='Sure? <button class="btn bad" id="rsy">Yes, erase everything</button>';$('#rsy').onclick=()=>{ST={q:{},tp:{},cards:{},done:{},todo:{},read:{},seen:{},notes:{},mock:{},best:0};save();render()}}}
+function bindProgress(){bindFlagList();['ps1','ps2','ps3','pdisc','phw'].forEach(i=>{$('#'+i).oninput=calcPred;$('#'+i).onchange=calcPred});calcPred();bindBackup();$('#rs').onclick=()=>{$('#rsc').innerHTML='Sure? <button class="btn bad" id="rsy">Yes, erase everything</button>';$('#rsy').onclick=()=>{ST={q:{},tp:{},cards:{},done:{},todo:{},read:{},seen:{},notes:{},mock:{},best:0};save();render()}}}
 
 // ---------- boot ----------
 const _render=render;render=function(){_render();({daily:bindDaily,learn:bindLearn,notes:bindNotes,practice:bindPractice,cards:bindCards,lewis:bindLewis,progress:bindProgress,cheat:()=>{}})[view]()};
