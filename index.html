@@ -1436,14 +1436,19 @@ function taskInfo(k){
  return [k.x,null,null]}
 let launchedFrom=null;
 function markTask(match){const p=PLAN.find(p=>p.d===launchedFrom);if(!p)return;p.tasks.forEach((k,i)=>{if(match(k)){(ST.done[p.d]=ST.done[p.d]||{})[i]=true}});save()}
-function dayPct(p){const vis=p.tasks.map((k,i)=>i).filter(i=>!taskHid(p.tasks[i])),dn=ST.done[p.d]||{};const n=vis.length,d=vis.filter(i=>dn[i]).length;return n?Math.min(1,d/n):1}
+// Leftovers carried into today: snapshot of past tasks still undone when the day started (plus any unchecked later), so checking one off keeps it in today's count
+function carryLo(){if(!ST.carry||ST.carry.d!==TODAY)ST.carry={d:TODAY,k:[]};const have=new Set(ST.carry.k);let add=0;
+ PLAN.filter(x=>x.d<TODAY).forEach(x=>x.tasks.forEach((k,i)=>{const key=x.d+'|'+i;if(!(ST.done[x.d]||{})[i]&&!have.has(key)){ST.carry.k.push(key);have.add(key);add++}}));if(add)save();
+ return ST.carry.k.map(key=>{const[d,i]=key.split('|'),x=PLAN.find(y=>y.d===d);return x&&x.tasks[+i]?{k:x.tasks[+i],i:+i,d}:null}).filter(o=>o&&!taskHid(o.k))}
+function dayPct(p){const vis=p.tasks.map((k,i)=>i).filter(i=>!taskHid(p.tasks[i])),dn=ST.done[p.d]||{};let n=vis.length,d=vis.filter(i=>dn[i]).length;
+ if(p.d===TODAY){const lo=carryLo();n+=lo.length;d+=lo.filter(o=>(ST.done[o.d]||{})[o.i]).length}return n?Math.min(1,d/n):1}
 function rDaily(){
  const p=PLAN.find(x=>x.d===day),idx=PLAN.indexOf(p),dd=pd(p.d);
  const strip=PLAN.map((x,i)=>{const d=pd(x.d);return `<button class="day ${x.d===day?'on':''} ${x.d===TODAY?'today':''}" data-day="${x.d}"><small>${d.toLocaleDateString('en-US',{weekday:'short'})}</small><b>${d.getDate()}</b><i style="--p:${dayPct(x)*100}%"></i></button>`}).join('');
  const topics=[...new Set(p.tasks.filter(k=>k.k==='learn'&&!hidT(k.t)).map(k=>k.t))];
  const rd=topics.flatMap(t=>READ[t].map((r,j)=>({id:t+j,sec:r[0],name:r[1],lec:LEC[t]}))),rdone=ST.read[p.d]||{};
- const lo=p.d===TODAY?PLAN.filter(x=>x.d<TODAY).flatMap(x=>x.tasks.map((k,i)=>({k,i,d:x.d})).filter(o=>!(ST.done[o.d]||{})[o.i]&&!taskHid(o.k))):[];
- const loHtml=lo.length?`<li class="lohead">⏪ Left over from ${[...new Set(lo.map(o=>pd(o.d).toLocaleDateString('en-US',{weekday:'long'})))].join(', ')} (${lo.length})</li>`+lo.map(o=>{const[txt,btn]=taskInfo(o.k);return `<li class="lo"><label class="chk"><input type="checkbox" data-lt="${o.d}|${o.i}"><span>${fm(txt)}</span></label>${btn?`<button class="sm" data-lgo="${o.d}|${o.i}">${btn}</button>`:''}</li>`}).join('')+`<li class="lohead">📅 Today</li>`:'';
+ const lo=p.d===TODAY?carryLo():[],loLeft=lo.filter(o=>!(ST.done[o.d]||{})[o.i]).length;
+ const loHtml=lo.length?`<li class="lohead">⏪ Left over from ${[...new Set(lo.map(o=>pd(o.d).toLocaleDateString('en-US',{weekday:'long'})))].join(', ')} (${loLeft} of ${lo.length} left)</li>`+lo.map(o=>{const[txt,btn]=taskInfo(o.k),ld=(ST.done[o.d]||{})[o.i];return `<li class="lo ${ld?'done':''}"><label class="chk"><input type="checkbox" data-lt="${o.d}|${o.i}" ${ld?'checked':''}><span>${fm(txt)}</span></label>${btn?`<button class="sm" data-lgo="${o.d}|${o.i}">${btn}</button>`:''}</li>`}).join('')+`<li class="lohead">📅 Today</li>`:'';
  const one=(k,i)=>{if(taskHid(k))return '';const[txt,btn]=taskInfo(k),done=(ST.done[p.d]||{})[i];return `<li class="${done?'done':''} ${k.pri?'pri':''} ${!ncOn()&&taskHid0(k)?'ncblk':''}"><label class="chk"><input type="checkbox" data-task="${i}" ${done?'checked':''}><span>${fm(txt)}</span></label>${btn?`<button class="sm" data-go="${i}">${btn}</button>`:''}</li>`};
  const priL=p.tasks.map((k,i)=>[k,i]).filter(([k])=>k.pri),restL=p.tasks.map((k,i)=>[k,i]).filter(([k])=>!k.pri);
  const tasks=(priL.length?`<li class="lohead">🎯 Start here</li>`+priL.map(([k,i])=>one(k,i)).join(''):'')+loHtml+(priL.length&&!loHtml?`<li class="lohead">📅 Today</li>`:'')+restL.map(([k,i])=>one(k,i)).join('');const nHid=p.tasks.filter(taskHid).length;const ncLine=nHid?`<li class="ncnote">⭐ ${nHid} task${nHid>1?'s':''} hidden: not covered in lecture yet.<button data-ncshow>Show</button></li>`:'';
